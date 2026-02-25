@@ -1,0 +1,58 @@
+@import 'tailwindcss';
+
+@plugin "@tailwindcss/typography";
+
+@layer base {
+  h1,
+  h2,
+  h3 {
+    @apply font-serif font-bold tracking-tight text-brand-dark;
+  }
+  h4,
+  h5,
+  h6 {
+    @apply font-serif font-normal tracking-tight text-brand-dark;
+  }
+  body {
+    @apply bg-stone-50 text-stone-800 font-sans;
+  }
+}
+
+@layer components {
+  .subheading {
+    @apply font-serif font-normal;
+  }
+}
+
+@utility container {
+  margin: 0 auto;
+  padding: 0 2rem;
+  max-width: 80rem; /* max-w-7xl */
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --shadow-layer: 0 35px 60px -15px rgba(0, 0, 0, 0.3);
+
+  /* Fonts */
+  --font-sans: "Futura", "Futura PT", var(--font-josefin), "Avenir Next", "Avenir", "Century Gothic", "Trebuchet MS", sans-serif;
+  --font-serif: var(--font-josefin);
+  --font-mono: var(--font-ibm-plex-mono);
+
+  /* Garden Center Palette Overrides */
+  --color-brand: #476949; /* Primary Green */
+  --color-brand-light: #B6CBB1; /* Soft Green Accent */
+  --color-brand-dark: #355038; /* Deep Green for contrast */
+  
+  --color-accent: #B6CBB1; /* Secondary Green Accent */
+  --color-accent-pop: #E8BEC0; /* Pink Accent */
+
+  /* Neutral overrides for a softer look */
+  --color-black: #1a1c1a;
+  --color-white: #ffffff;
+  
+  /* Map Tailwind's gray to Stone for warmth by default or use specific stones */
+  
+  --default-transition-duration: 250ms;
+}
